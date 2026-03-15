@@ -143,8 +143,8 @@ final class DotenvTest extends TestCase
             ->writeVars($vars);
         $this->assertArrayHasKey('AWS_DEFAULT_REGION', $_ENV);
         $this->assertArrayHasKey('AWS_SECRET_ACCESS_KEY', $_ENV);
-        $this->assertEquals($_ENV['AWS_DEFAULT_REGION'], 'eu-west-1');
-        $this->assertEquals($_ENV['AWS_SECRET_ACCESS_KEY'], 'verySecretPhrase');
+        $this->assertEquals('eu-west-1', $_ENV['AWS_DEFAULT_REGION']);
+        $this->assertEquals('verySecretPhrase', $_ENV['AWS_SECRET_ACCESS_KEY']);
     }
 
     /**
@@ -168,8 +168,8 @@ final class DotenvTest extends TestCase
             ->writeVars($vars);
         $this->assertArrayHasKey('AWS_DEFAULT_REGION', $_ENV);
         $this->assertArrayHasKey('AWS_SECRET_ACCESS_KEY', $_ENV);
-        $this->assertEquals($_ENV['AWS_DEFAULT_REGION'], 'eu-west-1');
-        $this->assertEquals($_ENV['AWS_SECRET_ACCESS_KEY'], 'verySecretPhrase');
+        $this->assertEquals('eu-west-1', $_ENV['AWS_DEFAULT_REGION']);
+        $this->assertEquals('verySecretPhrase', $_ENV['AWS_SECRET_ACCESS_KEY']);
     }
 
     /**
@@ -210,10 +210,10 @@ final class DotenvTest extends TestCase
         $this->assertArrayHasKey('DB_PORT', $_ENV);
         $this->assertArrayHasKey('DB_USER', $_ENV);
         $this->assertArrayHasKey('DB_PASS', $_ENV);
-        $this->assertEquals($_ENV['DB_HOST'], 'example.host');
-        $this->assertEquals($_ENV['DB_PORT'], '3306');
-        $this->assertEquals($_ENV['DB_USER'], 'appdb_user');
-        $this->assertEquals($_ENV['DB_PASS'], 'appdb-pass');
+        $this->assertEquals('example.host', $_ENV['DB_HOST']);
+        $this->assertEquals('3306', $_ENV['DB_PORT']);
+        $this->assertEquals('appdb_user', $_ENV['DB_USER']);
+        $this->assertEquals('appdb-pass', $_ENV['DB_PASS']);
     }
 
     public static function provideEnvFilesDefaultAppEnvName(): array
@@ -248,10 +248,10 @@ final class DotenvTest extends TestCase
         $this->assertArrayHasKey('DB_PORT', $_ENV);
         $this->assertArrayHasKey('DB_USER', $_ENV);
         $this->assertArrayHasKey('DB_PASS', $_ENV);
-        $this->assertEquals($_ENV['DB_HOST'], 'example.host');
-        $this->assertEquals($_ENV['DB_PORT'], '3306');
-        $this->assertEquals($_ENV['DB_USER'], 'appdb_admin');
-        $this->assertEquals($_ENV['DB_PASS'], 'appdb-password');
+        $this->assertEquals('example.host', $_ENV['DB_HOST']);
+        $this->assertEquals('3306', $_ENV['DB_PORT']);
+        $this->assertEquals('appdb_admin', $_ENV['DB_USER']);
+        $this->assertEquals('appdb-password', $_ENV['DB_PASS']);
     }
 
     /**
@@ -263,8 +263,8 @@ final class DotenvTest extends TestCase
     {
         (new Dotenv())
             ->writeVars(['my_var' => 1]);
-        $this->assertSame(Dotenv::getVar('my_var'), '1');
-        $this->assertSame(Dotenv::getVar('no_var'), '');
-        $this->assertSame(Dotenv::getVar('no_var', 'default_value'), 'default_value');
+        $this->assertSame('1', Dotenv::getVar('my_var'));
+        $this->assertSame('', Dotenv::getVar('no_var'));
+        $this->assertSame('default_value', Dotenv::getVar('no_var', 'default_value'));
     }
 }
