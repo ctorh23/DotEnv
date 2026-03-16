@@ -2,8 +2,6 @@
 
 **Dotenv** parses files containing user-defined environment variables and populates the $\_ENV superglobal with the resulting values.
 
----
-
 ## Installation
 
 **Dotenv** requires **PHP 8.3** or newer.
@@ -62,7 +60,8 @@ Then **Dotenv** will parse the following files:
 Finally, you can use environment variables in your application by calling the `getVar` static method:
 
 ```php
-Dotenv::getVar('myvar');
+$myVar = Dotenv::getVar('myvar');
+$anotherVar = Dotenv::getVar('non-existent', 'default_value'); //The second argument is a default value in case a variable does not exist.
 ```
 
 ### Alternative Usage
